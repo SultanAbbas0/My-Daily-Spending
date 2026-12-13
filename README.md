@@ -19,8 +19,6 @@ Built as a Melos-managed monorepo (`apps/my_daily_spending`) so the workspace is
 
 ## Engineering Highlights
 
-What this project demonstrates, for anyone skimming the code:
-
 - **Monorepo structure from day one** — Melos workspace (`melos.yaml`, `pubspec.yaml`) with an `apps/**` / `packages/**` layout, so business logic can be extracted into shared packages without a rewrite.
 - **Unidirectional state with Riverpod** — screens read from `FutureProvider`/`StateProvider` (`providers/providers.dart`) and repositories own all data access; widgets never talk to Supabase directly.
 - **Thin repository layer over Supabase** — `AuthRepository`, `BalanceRepository`, `BudgetRepository`, `SavingRepository`, `UserRepository` each wrap one Supabase concern, keeping the client (`DataBaseRepository.database`) as the single source of truth for the current session/user.
@@ -117,7 +115,7 @@ apps/my_daily_spending/
 
 ### Prerequisites
 
-- Flutter SDK (Dart `>=2.19.3 <3.0.0`)
+- Flutter SDK (Dart `>=2.19.3 <3.0.0`). The app was built with Dart 2.19 (Flutter 3.7), so it needs a Flutter version older than 3.10 until it's migrated to Dart 3.
 - A Supabase project (URL + anon key)
 - Melos (`dart pub global activate melos`) — optional, only needed for workspace-wide commands
 
@@ -125,8 +123,8 @@ apps/my_daily_spending/
 
 ```bash
 # 1. Clone the repo
-git clone <repo-url>
-cd My-Daily-Spending-master
+git clone https://github.com/SultanAbbas0/My-Daily-Spending.git
+cd My-Daily-Spending
 
 # 2. Bootstrap the workspace (or just `flutter pub get` inside apps/my_daily_spending)
 melos bootstrap
